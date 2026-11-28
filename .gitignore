@@ -4,4 +4,4 @@ __pycache__/
 *.pyc
 .venv/
 *.part
-demo/*.mp4
+demo/*.mp4social*/
