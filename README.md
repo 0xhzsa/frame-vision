@@ -1,26 +1,51 @@
 # frame-vision
 
-**CLIP ViT-B/32 + YOLO11n + RapidOCR — one local pass that actually watches your video.**
+**CLIP ViT-B/32 + YOLO11n + RapidOCR — one local pass that actually watches your reels.**
 
-Sample frames, then read each one three ways:
+Built for social media video: sample the frames, then read each one three ways.
 
 | model | what it answers |
 | --- | --- |
 | **CLIP ViT-B/32** (ONNX, quantized) | setting, action, shot size, colour — zero-shot, softmax over a fixed prompt set with confidence + margin |
 | **YOLO11n** (ONNX) | people and objects, with boxes and scores (COCO-80) |
-| **RapidOCR** | burned-in / on-screen text, verbatim |
+| **RapidOCR** | burned-in captions, handles, CTAs, view counts — verbatim |
 
-Everything is measured from pixels. No captions, no handles, no hashtags, no audio, no engagement numbers — every field is either backed by a detector score or left `null`.
+Everything is measured from pixels. No captions metadata, no hashtags from the post, no audio, no engagement numbers from the API — every field is either backed by a score or left `null`.
 
 CPU only. No API key, no GPU, no cloud. ~165 MB of open weights.
 
-![annotated frame with detections](assets/annotated-bus.jpg)
+![reel with detections](assets/reel-detections.jpg)
 
-![video sweep](assets/video-sweep.jpg)
+![ad frame with detections](assets/ad-frame-detections.jpg)
+
+![sweep of analyzed reels](assets/reel-sweep.jpg)
 
 ![terminal output](assets/terminal-output.jpg)
 
 ![report json](assets/report-json.jpg)
+
+## Why not just `ffmpeg`?
+
+ffmpeg is the best decoder there is — and it is already underneath this (OpenCV ships its ffmpeg backend). What it cannot do is **tell you what is in the frame**. `ffmpeg -vf fps=1` gives you a pile of JPEGs and a timestamp; you still have nothing to search, filter or index.
+
+This is the missing reading layer on top: same sampling step, then a real answer per frame — `wide shot, person holding a cup, caption reads "Top5 USEFUL kitchen finds", 595K views` — as structured JSON instead of files.
+
+| | `ffmpeg` alone | cloud vision / big VLM | **frame-vision** |
+| --- | --- | --- | --- |
+| output | files + timestamps | fluent paragraph | scored, fielded scene records |
+| cost | free | per minute of video, or a GPU | free, offline |
+| your footage | local | uploaded | never leaves the machine |
+| burned-in text | none | paraphrased | verbatim OCR |
+| wrong answers | n/a | confident hallucinations | dropped below the score floor → `null` |
+| size | GBs | 7B+ params | 165 MB total, CPU |
+
+## Why not a big model (Florence-2, LLaVA, Qwen-VL, GPT-4o)?
+
+- **Speed/size** — three quantized ONNX graphs, seconds for a whole reel on CPU. A 7B VLM needs a GPU and minutes per clip; a cloud API costs per minute and rate-limits you.
+- **Honesty** — VLM captions read beautifully and are confidently wrong. Here every field carries its evidence: CLIP gives `p` + `margin` per prompt group, YOLO gives a box confidence, RapidOCR gives a text score. Below the floor the field is `null`, never a guess.
+- **Text** — a captioner rewrites your hook, your CTA and your handles. RapidOCR copies them exactly, so `@husfinds`, `595K views`, `AmazonPrime Day` stay searchable and comparable across videos.
+- **Determinism** — same input, same output, every run. No sampling temperature, no "slightly different caption today".
+- **Auditability** — each record carries provenance: which model produced which field, and what was deliberately ignored.
 
 ## Install
 
@@ -35,19 +60,21 @@ python fetch_models.py          # ~165 MB, once
 ## Run
 
 ```bash
-python vision_pass.py input.mp4 --out out --frames 8 --fps 0.5
-python vision_pass.py photo.jpg --out out            # single image works too
+python vision_pass.py reel.mp4 --out out --frames 8 --fps 0.4
+python vision_pass.py ad.mp4 --out out --fps 0.3     # slower cut? sample denser
+python vision_pass.py cover.jpg --out out            # single image works too
 ```
 
 ```
-clip ready 4.4s
+clip ready 2.7s
 ocr ready
 yolo ready
-sampled 8 frames / people.mp4 (53.9s, 647 total)
-[   0.0s] overhead flat lay shot. evenly lit neutral light.
-[   2.0s] wide shot. showing person. a person in frame. evenly lit neutral light.
+sampled 8 frames / reel.mp4 (22.0s, 659 total)
+[   0.0s] overhead flat lay shot. dim neutral light.
+[   2.5s] wide shot. showing person. a person holding an object. on-screen text "99 95 93 ...
+[   5.0s] wide shot. showing person, cup. a person holding an object. cup visible. on-screen text ...
 ...
-report -> out/report.json  (4.9s)
+report -> out/report.json  (25.0s)
 ```
 
 Outputs:
@@ -60,26 +87,25 @@ Outputs:
 ```json
 {
   "model": "openai/clip-vit-base-patch32 + yolo11n + rapidocr",
-  "duration_s": 53.9,
+  "duration_s": 22.0,
   "frames_sampled": 8,
-  "summary": "8 sampled frames over 53.9s. Opening frame: overhead flat lay shot.",
+  "summary": "8 sampled frames over 22.0s. Opening frame: overhead flat lay shot.",
   "scenes": [
     {
-      "frame": 1, "t_s": 2.0,
-      "description": "wide shot. showing person. a person in frame. evenly lit neutral light.",
+      "frame": 1, "t_s": 2.5,
+      "description": "wide shot. showing person. a person holding an object. on-screen text \"...\".",
       "shot_size": "wide",
-      "setting": "an outdoor street",
-      "subject": "person",
-      "product_visible": null,
-      "action": "a person in frame",
-      "on_screen_text": null,
-      "lighting": "evenly lit neutral light",
-      "dominant_colour": "grey",
-      "detections": [{"label": "person", "score": 0.87, "box": [431.2, 108.5, 486.7, 163.9]}],
+      "setting": "a kitchen counter",
+      "subject": "person, cup",
+      "action": "a person holding an object",
+      "on_screen_text": "99 95 93 Scramble upurname ... @husfinds @kami.larae 160K views",
+      "lighting": "evenly lit warm light",
+      "dominant_colour": "brown",
+      "detections": [{"label": "person", "score": 0.75, "box": [44.0, 642.0, 240.0, 917.0]}],
       "clip": {
-        "setting":  {"label": "an outdoor street", "p": 0.23, "margin": 0.05},
-        "action":   {"label": "a person walking",  "p": 0.31, "margin": 0.06},
-        "shot_size":{"label": "a wide shot photo", "p": 0.56, "margin": 0.18}
+        "setting":  {"label": "a kitchen counter", "p": 0.27, "margin": 0.05},
+        "action":   {"label": "a person opening a jar", "p": 0.20},
+        "shot_size":{"label": "an overhead flat-lay photo", "p": 0.39}
       }
     }
   ]
@@ -88,11 +114,11 @@ Outputs:
 
 Rules baked in:
 
-- **shot size is measured**, from how much of the frame the person/object box covers — CLIP is only the fallback.
+- **shot size is measured**, from how much of the frame the person/object box covers — CLIP is only the fallback;
 - an object is only named when it shows up in at least two sampled frames (kills flicker);
 - CLIP fields are dropped below a probability + margin floor instead of guessing;
 - burned-in text is copied verbatim, never summarised;
-- `made_with`-style claims are evidence strings, not vibes.
+- captions, handles, hashtags, audio and engagement from the post are explicitly ignored.
 
 ## Flags
 
@@ -107,6 +133,13 @@ Rules baked in:
 | `--photo-mode` | | treat the input as a still |
 
 Model paths are overridable with `VISION_MODELS`, `CLIP_TEXT_MODEL`, `CLIP_VISION_MODEL`, `CLIP_TOKENIZER`, `YOLO_MODEL`.
+
+## Limits
+
+- no audio / speech-to-text, no Whisper in this repo;
+- frames are sampled independently — scene cuts are not reasoned about yet;
+- CLIP prompt sets are fixed in `GROUPS`; add your own to specialise (niche settings, products);
+- YOLO11n is COCO-80 — swap in a bigger detector via `YOLO_MODEL` for niche objects.
 
 ## Credits
 

@@ -493,6 +493,10 @@ def load_inputs(path, fps_wanted, cap, workdir):
 
 
 def main():
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
     ap = argparse.ArgumentParser(description="CLIP + YOLO11n + RapidOCR frame understanding")
     ap.add_argument("input", help="video (mp4/mov/...) or image")
     ap.add_argument("--out", default="out", help="output directory")

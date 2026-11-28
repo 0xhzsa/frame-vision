@@ -1,0 +1,594 @@
+{
+  "model": "openai/clip-vit-base-patch32 + yolo11n + rapidocr",
+  "engine": "clip-vit-b32+yolo11n+rapidocr",
+  "input": "C:\\Users\\stagh\\sauce-ops\\aisle\\assets\\reel.mp4",
+  "duration_s": 21.97,
+  "frames_total": 659,
+  "frames_sampled": 8,
+  "described": 8,
+  "summary": "8 sampled frames over 22.0s. Opening frame: overhead flat lay shot. dim neutral light",
+  "elapsed_s": 25.0,
+  "provenance": {
+    "setting_action_colour": "CLIP ViT-B/32 zero-shot, softmax over a fixed prompt set",
+    "objects": "YOLO11n ONNX boxes, COCO-80, an object is only named when it appears in at least two sampled frames",
+    "text": "RapidOCR read of burned-in text",
+    "shot_size": "measured from the detector box coverage, CLIP only as fallback",
+    "ignored": [
+      "captions",
+      "handle",
+      "hashtags",
+      "audio",
+      "engagement"
+    ]
+  },
+  "scenes": [
+    {
+      "frame": 0,
+      "frame_index": 0,
+      "t_s": 0.0,
+      "description": "overhead flat lay shot. dim neutral light.",
+      "shot_size": "overhead-flat-lay",
+      "setting": null,
+      "subject": null,
+      "product_visible": null,
+      "product_description": null,
+      "action": null,
+      "on_screen_text": null,
+      "lighting": "dim neutral light",
+      "dominant_colour": "black",
+      "detections": [],
+      "clip": {
+        "setting": {
+          "label": "a closet",
+          "p": 0.096,
+          "margin": 0.017
+        },
+        "shot_size": {
+          "label": "an overhead flat-lay photo",
+          "p": 0.391,
+          "margin": 0.142
+        },
+        "action": {
+          "label": "a screenshot of an app",
+          "p": 0.266,
+          "margin": 0.115
+        },
+        "product": {
+          "label": "a phone",
+          "p": 0.153,
+          "margin": 0.07
+        },
+        "color": {
+          "label": "a black object",
+          "p": 0.124,
+          "margin": 0.008
+        }
+      },
+      "annotated": "frames/shot_000_0p0.jpg"
+    },
+    {
+      "frame": 1,
+      "frame_index": 75,
+      "t_s": 2.5,
+      "description": "wide shot. showing person. a person holding an object. on-screen text \"99 95 93 ScrambleupurnameSI'lltryto Top5USEFULkitchenfindsfor asmrguestbathroomrestockfor guessit AmazonPrimeDay mytiktokbesties @scout2015 @husfinds @kami.larae 160K views· 60/day 595Kviews·2,656/day 5.1Mviews ·2,333/day 91 gift thatfeelsPERSONAL Cutebirthday giftidea MYMINIFIG PERSONALISEDMINIFIGU\". evenly lit warm light.",
+      "shot_size": "wide",
+      "setting": null,
+      "subject": "person",
+      "product_visible": null,
+      "product_description": null,
+      "action": "a person holding an object",
+      "on_screen_text": "99 95 93 ScrambleupurnameSI'lltryto Top5USEFULkitchenfindsfor asmrguestbathroomrestockfor guessit AmazonPrimeDay mytiktokbesties @scout2015 @husfinds @kami.larae 160K views· 60/day 595Kviews·2,656/day 5.1Mviews ·2,333/day 91 gift thatfeelsPERSONAL Cutebirthday giftidea MYMINIFIG PERSONALISEDMINIFIGU",
+      "lighting": "evenly lit warm light",
+      "dominant_colour": "dark grey",
+      "detections": [
+        {
+          "label": "tv",
+          "score": 0.521,
+          "box": [
+            475.0,
+            63.3,
+            696.2,
+            346.0
+          ]
+        },
+        {
+          "label": "person",
+          "score": 0.892,
+          "box": [
+            249.0,
+            956.1,
+            465.9,
+            1224.7
+          ]
+        },
+        {
+          "label": "person",
+          "score": 0.861,
+          "box": [
+            481.0,
+            555.4,
+            691.3,
+            779.3
+          ]
+        },
+        {
+          "label": "person",
+          "score": 0.602,
+          "box": [
+            512.2,
+            1038.3,
+            665.8,
+            1224.6
+          ]
+        },
+        {
+          "label": "cat",
+          "score": 0.727,
+          "box": [
+            80.8,
+            124.8,
+            203.9,
+            279.9
+          ]
+        }
+      ],
+      "clip": {
+        "setting": {
+          "label": "a hotel room",
+          "p": 0.258,
+          "margin": 0.103
+        },
+        "shot_size": {
+          "label": "a medium shot photo",
+          "p": 0.267,
+          "margin": 0.001
+        },
+        "action": {
+          "label": "a screenshot of an app",
+          "p": 0.288,
+          "margin": 0.102
+        },
+        "product": {
+          "label": "a phone",
+          "p": 0.307,
+          "margin": 0.128
+        },
+        "color": {
+          "label": "a black object",
+          "p": 0.177,
+          "margin": 0.044
+        }
+      },
+      "annotated": "frames/shot_001_2p5.jpg"
+    },
+    {
+      "frame": 2,
+      "frame_index": 150,
+      "t_s": 5.0,
+      "description": "wide shot. showing person, cup. a person holding an object. cup visible. on-screen text \"95 87 84 10 AMAZON Kitchen Gadgets Top5USEFULkitchenfindsfor greenrestock IfyouhaveaKitchenAidmixer,you AmazonPrimeDay need these. @husfinds @restockkasmr @smartsfinds_hub 595Kviews·2,656/day 1.4Mviews·1,918/day 1.2Mviews·1,473/day 81 Amazon 79 Kito hen Finds Trying viral kitchen gadgets! Mini kitch\". evenly lit neutral light.",
+      "shot_size": "wide",
+      "setting": null,
+      "subject": "person, cup",
+      "product_visible": true,
+      "product_description": "cup",
+      "action": "a person holding an object",
+      "on_screen_text": "95 87 84 10 AMAZON Kitchen Gadgets Top5USEFULkitchenfindsfor greenrestock IfyouhaveaKitchenAidmixer,you AmazonPrimeDay need these. @husfinds @restockkasmr @smartsfinds_hub 595Kviews·2,656/day 1.4Mviews·1,918/day 1.2Mviews·1,473/day 81 Amazon 79 Kito hen Finds Trying viral kitchen gadgets! Mini kitch",
+      "lighting": "evenly lit neutral light",
+      "dominant_colour": "dark grey",
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.751,
+          "box": [
+            30.9,
+            657.5,
+            224.0,
+            853.9
+          ]
+        },
+        {
+          "label": "person",
+          "score": 0.48,
+          "box": [
+            478.2,
+            576.7,
+            615.9,
+            704.7
+          ]
+        },
+        {
+          "label": "oven",
+          "score": 0.41,
+          "box": [
+            90.9,
+            249.2,
+            195.0,
+            364.8
+          ]
+        },
+        {
+          "label": "oven",
+          "score": 0.488,
+          "box": [
+            74.8,
+            1166.8,
+            176.2,
+            1259.2
+          ]
+        },
+        {
+          "label": "cup",
+          "score": 0.434,
+          "box": [
+            389.9,
+            625.1,
+            465.2,
+            725.8
+          ]
+        },
+        {
+          "label": "cup",
+          "score": 0.428,
+          "box": [
+            325.8,
+            609.6,
+            399.9,
+            707.5
+          ]
+        }
+      ],
+      "clip": {
+        "setting": {
+          "label": "a kitchen counter",
+          "p": 0.266,
+          "margin": 0.128
+        },
+        "shot_size": {
+          "label": "an overhead flat-lay photo",
+          "p": 0.39,
+          "margin": 0.096
+        },
+        "action": {
+          "label": "a person opening a jar",
+          "p": 0.202,
+          "margin": 0.016
+        },
+        "product": {
+          "label": "a kitchen gadget",
+          "p": 0.487,
+          "margin": 0.385
+        },
+        "color": {
+          "label": "a clear object",
+          "p": 0.179,
+          "margin": 0.048
+        }
+      },
+      "annotated": "frames/shot_002_5p0.jpg"
+    },
+    {
+      "frame": 3,
+      "frame_index": 225,
+      "t_s": 7.5,
+      "description": "wide shot. showing person, cup. a person holding an object. cup visible. dim neutral light.",
+      "shot_size": "wide",
+      "setting": null,
+      "subject": "person, cup",
+      "product_visible": true,
+      "product_description": "cup",
+      "action": "a person holding an object",
+      "on_screen_text": null,
+      "lighting": "dim neutral light",
+      "dominant_colour": "dark grey",
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.794,
+          "box": [
+            32.0,
+            614.9,
+            217.1,
+            805.4
+          ]
+        },
+        {
+          "label": "person",
+          "score": 0.45,
+          "box": [
+            477.9,
+            528.2,
+            615.8,
+            655.5
+          ]
+        },
+        {
+          "label": "person",
+          "score": 0.411,
+          "box": [
+            609.7,
+            980.2,
+            687.6,
+            1082.9
+          ]
+        },
+        {
+          "label": "cup",
+          "score": 0.465,
+          "box": [
+            390.4,
+            581.2,
+            464.5,
+            681.6
+          ]
+        },
+        {
+          "label": "cup",
+          "score": 0.466,
+          "box": [
+            260.0,
+            585.8,
+            330.4,
+            652.7
+          ]
+        }
+      ],
+      "clip": {
+        "setting": {
+          "label": "a kitchen counter",
+          "p": 0.174,
+          "margin": 0.068
+        },
+        "shot_size": {
+          "label": "a close-up photo",
+          "p": 0.332,
+          "margin": 0.06
+        },
+        "action": {
+          "label": "a person opening a jar",
+          "p": 0.246,
+          "margin": 0.047
+        },
+        "product": {
+          "label": "a kitchen gadget",
+          "p": 0.196,
+          "margin": 0.051
+        },
+        "color": {
+          "label": "a clear object",
+          "p": 0.244,
+          "margin": 0.051
+        }
+      },
+      "annotated": "frames/shot_003_7p5.jpg"
+    },
+    {
+      "frame": 4,
+      "frame_index": 300,
+      "t_s": 10.0,
+      "description": "wide shot. showing person. a person holding an object. evenly lit neutral light.",
+      "shot_size": "wide",
+      "setting": null,
+      "subject": "person",
+      "product_visible": null,
+      "product_description": null,
+      "action": "a person holding an object",
+      "on_screen_text": null,
+      "lighting": "evenly lit neutral light",
+      "dominant_colour": "red",
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.627,
+          "box": [
+            25.8,
+            37.1,
+            212.4,
+            228.2
+          ]
+        },
+        {
+          "label": "person",
+          "score": 0.663,
+          "box": [
+            256.5,
+            985.2,
+            399.4,
+            1122.4
+          ]
+        },
+        {
+          "label": "oven",
+          "score": 0.698,
+          "box": [
+            68.3,
+            518.7,
+            173.6,
+            641.9
+          ]
+        }
+      ],
+      "clip": {
+        "setting": {
+          "label": "a kitchen counter",
+          "p": 0.297,
+          "margin": 0.174
+        },
+        "shot_size": {
+          "label": "an overhead flat-lay photo",
+          "p": 0.35,
+          "margin": 0.045
+        },
+        "action": {
+          "label": "a person talking to the camera",
+          "p": 0.135,
+          "margin": 0.004
+        },
+        "product": {
+          "label": "a kitchen gadget",
+          "p": 0.506,
+          "margin": 0.425
+        },
+        "color": {
+          "label": "a red object",
+          "p": 0.156,
+          "margin": 0.019
+        }
+      },
+      "annotated": "frames/shot_004_10p0.jpg"
+    },
+    {
+      "frame": 5,
+      "frame_index": 375,
+      "t_s": 12.5,
+      "description": "wide shot. showing person. a person in frame. dim neutral light.",
+      "shot_size": "wide",
+      "setting": null,
+      "subject": "person",
+      "product_visible": null,
+      "product_description": null,
+      "action": "a person in frame",
+      "on_screen_text": null,
+      "lighting": "dim neutral light",
+      "dominant_colour": "black",
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.6,
+          "box": [
+            475.5,
+            1083.7,
+            694.0,
+            1279.4
+          ]
+        }
+      ],
+      "clip": {
+        "setting": {
+          "label": "a closet",
+          "p": 0.274,
+          "margin": 0.121
+        },
+        "shot_size": {
+          "label": "an extreme close-up photo",
+          "p": 0.316,
+          "margin": 0.034
+        },
+        "action": {
+          "label": "a text-only graphic",
+          "p": 0.279,
+          "margin": 0.01
+        },
+        "product": {
+          "label": "a household cleaner",
+          "p": 0.168,
+          "margin": 0.052
+        },
+        "color": {
+          "label": "a pink object",
+          "p": 0.212,
+          "margin": 0.006
+        }
+      },
+      "annotated": "frames/shot_005_12p5.jpg"
+    },
+    {
+      "frame": 6,
+      "frame_index": 450,
+      "t_s": 15.0,
+      "description": "wide shot. showing person. a screenshot of an app. dim neutral light.",
+      "shot_size": "wide",
+      "setting": null,
+      "subject": "person",
+      "product_visible": null,
+      "product_description": null,
+      "action": "a screenshot of an app",
+      "on_screen_text": null,
+      "lighting": "dim neutral light",
+      "dominant_colour": "black",
+      "detections": [
+        {
+          "label": "person",
+          "score": 0.571,
+          "box": [
+            473.7,
+            1079.5,
+            693.2,
+            1277.6
+          ]
+        }
+      ],
+      "clip": {
+        "setting": {
+          "label": "a plain studio background",
+          "p": 0.245,
+          "margin": 0.069
+        },
+        "shot_size": {
+          "label": "an overhead flat-lay photo",
+          "p": 0.583,
+          "margin": 0.432
+        },
+        "action": {
+          "label": "a screenshot of an app",
+          "p": 0.47,
+          "margin": 0.238
+        },
+        "product": {
+          "label": "with no product visible",
+          "p": 0.132,
+          "margin": 0.009
+        },
+        "color": {
+          "label": "a clear object",
+          "p": 0.186,
+          "margin": 0.039
+        }
+      },
+      "annotated": "frames/shot_006_15p0.jpg"
+    },
+    {
+      "frame": 7,
+      "frame_index": 525,
+      "t_s": 17.5,
+      "description": "overhead flat lay shot on a plain studio background. a screenshot of an app. dim neutral light.",
+      "shot_size": "overhead-flat-lay",
+      "setting": "a plain studio background",
+      "subject": null,
+      "product_visible": null,
+      "product_description": null,
+      "action": "a screenshot of an app",
+      "on_screen_text": null,
+      "lighting": "dim neutral light",
+      "dominant_colour": "black",
+      "detections": [],
+      "clip": {
+        "setting": {
+          "label": "a plain studio background",
+          "p": 0.355,
+          "margin": 0.24
+        },
+        "shot_size": {
+          "label": "an overhead flat-lay photo",
+          "p": 0.461,
+          "margin": 0.27
+        },
+        "action": {
+          "label": "a screenshot of an app",
+          "p": 0.417,
+          "margin": 0.165
+        },
+        "product": {
+          "label": "with no product visible",
+          "p": 0.174,
+          "margin": 0.055
+        },
+        "color": {
+          "label": "a black object",
+          "p": 0.148,
+          "margin": 0.003
+        }
+      },
+      "annotated": "frames/shot_007_17p5.jpg"
+    }
+  ]
+}
