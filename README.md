@@ -14,10 +14,6 @@ Everything is measured from pixels. No captions metadata, no hashtags from the p
 
 CPU only. No API key, no GPU, no cloud. ~165 MB of open weights.
 
-![reel with detections](assets/reel-detections.jpg)
-
-![ad frame with detections](assets/ad-frame-detections.jpg)
-
 ## Why this exists
 
 If you're building an agent that operates real social apps — Instagram, TikTok, X, YouTube — you know the problem: a vision model can tell you *what* a reel is about, but not in a form you can act on.
