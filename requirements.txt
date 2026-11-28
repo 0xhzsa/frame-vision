@@ -1,0 +1,6 @@
+numpy
+pillow
+onnxruntime
+tokenizers
+rapidocr-onnxruntime
+opencv-python

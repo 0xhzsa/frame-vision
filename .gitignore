@@ -1,0 +1,7 @@
+models/
+out*/
+__pycache__/
+*.pyc
+.venv/
+*.part
+demo/*.mp4
