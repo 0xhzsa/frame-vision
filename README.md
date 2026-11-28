@@ -18,6 +18,26 @@ CPU only. No API key, no GPU, no cloud. ~165 MB of open weights.
 
 ![ad frame with detections](assets/ad-frame-detections.jpg)
 
+## Why this exists
+
+If you're building an agent that operates real social apps — Instagram, TikTok, X, YouTube — you know the problem: a vision model can tell you *what* a reel is about, but not in a form you can act on.
+
+- **Ask a captioner** and you get prose — "a person in a kitchen". Useful once, impossible to diff across a library of competitor reels, and it happily invents a CTA that was never on screen.
+- **Ask OCR alone** and you get `595K views` with no idea there's a person holding the product above it, and no way to tell a hook from a hashtag.
+- **Ask a cloud video API** and you get a per-minute bill, a rate limit, and your unreleased creative uploaded to somebody else's GPU.
+
+So this runs one local pass and hands your agent JSON it can actually use:
+
+- `on_screen_text` **verbatim** — hooks, CTAs, handles, hashtags, view counts, searchable and diffable across videos;
+- `detections` with boxes + confidences — grounded element selection ("the cup", "the product") instead of guessing pixel coordinates;
+- `setting` / `action` / `shot_size` with softmax `p` + `margin` — classify or route a clip without another model call;
+- `description` — the one-line human summary of the frame;
+- every field scored or `null` — nothing to fact-check, nothing to sanitize before the action layer sees it.
+
+Measured on a CPU laptop: 8 frames from a 22s 720×1280 reel with OCR reads = 25s; a 6-frame pass with three OCR reads = 2.3s. Weights are ~167 MB, fetched once, and your footage never leaves the machine.
+
+Jobs it powers: indexing a competitor's reel library and searching it by caption text · finding every frame where the CTA or price is on screen · picking cover frames · UGC / ad intake and moderation triage · feeding an agent's action layer element positions instead of raw pixels.
+
 ## Why not just `ffmpeg`?
 
 ffmpeg is the best decoder there is — and it is already underneath this (OpenCV ships its ffmpeg backend). What it cannot do is **tell you what is in the frame**. `ffmpeg -vf fps=1` gives you a pile of JPEGs and a timestamp; you still have nothing to search, filter or index.
