@@ -18,12 +18,6 @@ CPU only. No API key, no GPU, no cloud. ~165 MB of open weights.
 
 ![ad frame with detections](assets/ad-frame-detections.jpg)
 
-![sweep of analyzed reels](assets/reel-sweep.jpg)
-
-![terminal output](assets/terminal-output.jpg)
-
-![report json](assets/report-json.jpg)
-
 ## Why not just `ffmpeg`?
 
 ffmpeg is the best decoder there is — and it is already underneath this (OpenCV ships its ffmpeg backend). What it cannot do is **tell you what is in the frame**. `ffmpeg -vf fps=1` gives you a pile of JPEGs and a timestamp; you still have nothing to search, filter or index.

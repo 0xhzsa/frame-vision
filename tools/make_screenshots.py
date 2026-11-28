@@ -119,9 +119,6 @@ def main():
     }
     for name, src in picks.items():
         Image.open(src).convert("RGB").save(os.path.join(ASSETS, name), quality=92)
-    sheet([os.path.join(ROOT, "social1", "frames")], os.path.join(ASSETS, "reel-sweep.jpg"))
-    log_image(os.path.join(ASSETS, "terminal-output.jpg"))
-    report_image(os.path.join(ASSETS, "report-json.jpg"))
     for f in sorted(os.listdir(ASSETS)):
         print(f, os.path.getsize(os.path.join(ASSETS, f)))
 
