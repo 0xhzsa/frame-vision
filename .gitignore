@@ -1,7 +1,8 @@
 models/
 out*/
+social*/
 __pycache__/
 *.pyc
 .venv/
 *.part
-demo/*.mp4social*/
+demo/*.mp4
